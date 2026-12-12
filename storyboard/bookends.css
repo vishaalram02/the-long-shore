@@ -1,0 +1,221 @@
+/* Two pages of the same film. The welcome illustration has its own
+   sky, so the first second stays untouched until the audience starts. */
+#welcome {
+  position:fixed;
+  inset:0;
+  height:100dvh;
+  isolation:isolate;
+  z-index:1;
+  background:linear-gradient(#081328,#20385c 48%,#b38372 76%);
+  color:var(--ivory);
+  overflow:hidden;
+  user-select:none;
+  -webkit-user-select:none;
+}
+#sky {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+.orbitRim{
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  top:var(--rim,64%);
+  width:var(--span,max(100vw,128vh));
+  aspect-ratio:3;
+  pointer-events:none;
+}
+#titleOrbit{
+  position:absolute;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:100vw;height:100%;
+  opacity:0;
+}
+#titleOrbit:not([width="2"]) {
+  opacity:1;
+  transition:opacity .94s ease-out;
+}
+.orbitRim::after {
+  content:"";
+  position:absolute;
+  inset:0 0 -1px;
+  background:linear-gradient(transparent 10%,#0c234121 30%,#0a142b59 72%,#0a142b85);
+  mask-image:radial-gradient(ellipse 84% 252% at 50% 252%,#000 0 99.9%,transparent 100%);
+  pointer-events:none;
+}
+.sunrise {
+  display:block;
+  position:absolute;
+  left:36.5%;
+  top:3.25%;
+  width:54%;
+  height:59%;
+  transform:translate(-50%,-50%);
+  background:
+    radial-gradient(ellipse 12% 9%,#fff5bcfe 0%,#ffe5a364 40%,transparent 85%),
+    radial-gradient(ellipse 40% 4%,#ffb8667a 0%,transparent 100%),
+    radial-gradient(ellipse 50% 50%,#ffb44f80 0%,#dc733626 41%,transparent 98%);
+  mix-blend-mode:screen;
+  animation:glimmer 11.5s ease-in-out infinite alternate;
+  z-index:1;
+}
+@keyframes glimmer {
+  0% {opacity:.84; transform:translate(-50%,-50%) scale(.93)}
+  100% {opacity:1; transform:translate(-50%,-50%) scale(1.08)}
+}
+.meteor {
+  --streak:clamp(36px,min(7.4vw,11vh),182px);
+  position:absolute;
+  top:6.7%;
+  right:6.5%;
+  width:var(--streak);
+  height:1px;
+  background:linear-gradient(90deg,#fff4c8 0%,#ffeccc82 28%,transparent);
+  opacity:0;
+  transform:rotate(-31deg);
+  animation:passing 17s 1.9s linear infinite;
+}
+.meteor::before{
+  content:"";position:absolute;top:-.75px;left:-1px;
+  width:2.5px;height:2.5px;
+  background:var(--ivory);
+  border-radius:50%;
+  box-shadow:0 0 5px 1px #ffe6b1d1;
+}
+@keyframes passing {
+  0%{transform:rotate(-31deg) translateX(93%) scaleX(.03);opacity:0}
+  2%{opacity:.81}
+  4%{transform:rotate(-31deg) translateX(-94%) scaleX(.78);opacity:.39}
+  7%,100%{transform:rotate(-31deg) translateX(-158%) scaleX(.16);opacity:0}
+}
+.frontPage {
+  position:absolute;
+  top:32.7%;
+  transform:translateY(-50%);
+  width:100%;
+  text-align:center;
+  text-shadow:0 3px 32px #11162944;
+}
+#filmTitle {
+  font:380 min(9.27vw,15.5vh)/1 News,Georgia,serif;
+  letter-spacing:-.043em;
+  animation:bringInk .98s ease-out both;
+}
+:is(#filmTitle,#todayTitle)::first-letter{letter-spacing:-.019em}
+:is(#filmTitle,#todayTitle) em {
+  font-weight:355;
+  letter-spacing:-.04em;
+}
+.frontPage p {
+  font:italic 380 clamp(17px,min(1.84vw,3.04vh),33px)/1.35 News,Georgia,serif;
+  letter-spacing:.004em;
+  color:#fff3dcf7;
+  margin:.59em 18px 0;
+  text-wrap:balance;
+  animation:bringInk 1s .11s ease-out both;
+}
+#begin {
+  display:inline-flex;
+  justify-content:center;
+  align-items:center;
+  gap:1em;
+  border-radius:99px;
+  padding:.76em 1.45em;
+  min-height:46px;
+  margin-top:clamp(25px,4.4vh,76px);
+  font:475 clamp(18px,1.52vw,26px)/1 News,Georgia,serif;
+  letter-spacing:-.023em;
+  color:#1b2944;
+  background:linear-gradient(168deg,#fffbef,#ffedca);
+  box-shadow:0 3px 14px #100d2a29,0 1px 1px #fff8eeab inset;
+  transition:box-shadow .38s,scale .25s;
+  animation:bringInk .76s .19s ease-out both;
+}
+#begin span {position:relative;top:.084em;transition:transform .37s}
+#begin svg {
+  width:1.36em;
+  height:.8em;
+  stroke-width:1.51;
+  transition:transform .48s cubic-bezier(.23,.61,.39,.97)
+}
+#begin:is(:focus-visible,:hover){
+  box-shadow:0 3px 20px #1511271a,0 0 32px #ffc88760,0 1px 1px #fff8eeab inset;
+}
+#begin:focus-visible {outline-color:var(--ivory)}
+#begin:is(:focus-visible,:hover) span {transform:translateX(-1.5px)}
+#begin:is(:focus-visible,:hover) svg {transform:translateX(.23em)}
+#begin:active {scale:.974}
+@keyframes bringInk {
+  from {opacity:0;transform:translateY(6px)}
+  to {opacity:1;transform:translateY(0)}
+}
+#welcome.depart {pointer-events:none;animation:morning .86s both}
+#welcome.depart .frontPage {animation:liftTitle .34s both}
+@keyframes liftTitle {
+  from {opacity:1;transform:translateY(-50%)}
+  to {opacity:0;transform:translateY(calc(-50% - 7px))}
+}
+@keyframes morning {
+  0%,19%{opacity:1}
+  100%{opacity:0}
+}
+#cinema.entering :is(#hud,#edge,#curtain){animation:settleIn 1.52s ease both}
+@keyframes settleIn {0%,52%{opacity:0}100%{opacity:1}}
+
+/* Leave the river, bridge and passing ferry in view below the last line. */
+#today {
+  --closing-size:clamp(34px,min(5.83vw,8.11vh),114px);
+  position:absolute;left:0;right:0;top:var(--up);
+  color:var(--ivory);
+  text-shadow:0 2px 15px #16254665;
+  text-align:center;
+  pointer-events:none;
+  animation:closeFilm 1.19s ease both;
+}
+#todayTitle {font:378 var(--closing-size)/1 News,Georgia,serif;letter-spacing:-.045em}
+#today>div {display:flex;align-items:center;justify-content:center;gap:1.3em;margin-top:.33em}
+#today button {
+  display:inline-flex;
+  align-items:center;
+  font:440 clamp(14px,1.08vw,22px)/1 var(--sans);
+  gap:.61em;
+  min-height:44px;
+  pointer-events:auto;
+  transition:color .27s;
+}
+#today button:hover{color:var(--air)}
+#today button svg {width:1.16em;height:1.16em}
+#hud {transition:opacity .42s}
+.finished #hud {visibility:hidden;opacity:0;transition:opacity .57s,visibility 0s .57s}
+.finished #planet {pointer-events:none}
+.finished #edge {opacity:.22}
+.finished #edge:is(:hover,:focus-within) {opacity:1}
+.finished #edge .icon {opacity:0}
+.finished #edge:is(:hover,:focus-within) .icon {opacity:.94}
+.finished #curtain {
+  background:linear-gradient(#0a14307a,transparent 36%,transparent 88%,#08133338);
+}
+@keyframes closeFilm {0%,36%{opacity:0;transform:translateY(4px)}100%{opacity:1;transform:none}}
+@media(max-aspect-ratio:1/1) {
+  #filmTitle {font-size:min(13.69vw,11vh)}
+  .frontPage p {font-size:clamp(16px,4.45vw,25px);margin-top:.94em}
+  .frontPage {top:33%}
+  #begin {margin-top:4.5vh}
+  #today {--closing-size:clamp(36px,11.6vw,70px)}
+}
+@media(max-height:470px) {
+  .frontPage{top:32.7%}
+  #filmTitle{font-size:min(9.27vw,14vh)}
+  .frontPage p {font-size:clamp(13px,3.94vh,17px); margin-top:.34em}
+  #begin {min-height:40px;padding:.63em 1.35em;margin-top:4.1vh;font-size:16px}
+  #today {--closing-size:clamp(26px,7.9vh,36px);top:max(4vh,env(safe-area-inset-top))}
+  #today>div {margin-top:0}
+  #today button {min-height:35px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  #welcome *,#welcome,#today,#cinema #hud,#cinema.entering #hud,#cinema.entering #edge{animation:none!important;transition:none!important}
+}

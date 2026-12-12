@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#11182a">
+  <title>The Long Shore</title>
+  <meta name="description" content="Follow one shoreline through four and a half billion years, from molten rock to the lights of New York Harbor. An interactive film in ten minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Long Shore">
+  <meta property="og:description" content="Four and a half billion years in ten minutes. Watch the shore change and explore the world at any moment.">
+  <meta property="og:image" content="{assets}the-long-shore.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Long Shore. The sun rises over Earth, from molten lava on the left to green continents on the right.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Long Shore">
+  <meta name="twitter:image" content="{assets}the-long-shore.jpg">
+  <meta name="apple-mobile-web-app-title" content="The Long Shore">
+  <!--site-links-->
+  /*styles*/
+</head>
+<body>
+  <svg width="0" height="0" class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M7 5v14M19 6 9 12l10 6z" /></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M17 5v14M5 6l10 6-10 6z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4.5 19.6 12 6.5 19.5z" fill="currentColor"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.5 7.3"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5h2v14H7zM15 5h2v14h-2z" fill="currentColor"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v6 M12 6.8v.6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><path d="M3 9V3h6 M15 3h6v6 M21 15v6h-6 M9 21H3v-6"/></symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M3 8h5V3 M16 3v5h5 M21 16h-5v5 M8 21v-5H3"/></symbol>
+    <symbol id="i-fill" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M7 4v16M17 4v16"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M2 4h20v16H2z M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M20 12H3M10 5l-7 7 7 7"/></symbol>
+    <symbol id="i-ahead" viewBox="0 0 24 24"><path d="M4 12h17M14 5l7 7-7 7"/></symbol>
+    <symbol id="i-rise" viewBox="0 0 24 24"><path d="M4 20 20 4 M4 4h16v16"/></symbol>
+    <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 10h4l5-5v14l-5-5H3z M17 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10h4l5-5v14l-5-5H3z M16 8q4 4 0 8 M19 5q7 7 0 14"/></symbol>
+  </svg>
+  <section id="welcome" aria-labelledby="filmTitle">
+    <canvas id="sky" aria-hidden="true"></canvas>
+    <div class="orbitRim" aria-hidden="true">
+      <canvas id="titleOrbit" width="2" height="1"></canvas>
+      <i class="sunrise"></i>
+    </div>
+    <i class="meteor" aria-hidden="true"></i>
+    <div class="frontPage">
+      <h1 id="filmTitle">The Long <em>Shore</em></h1>
+      <p>Four and a half billion years in ten minutes</p>
+      <button id="begin"><span>Begin</span><svg aria-hidden="true" viewBox="0 0 28 16">
+        <path d="M2 8h23M18 1.5C20 4.7 22.7 6.8 26 8c-3.3 1.2-6 3.3-8 6.5"/>
+      </svg></button>
+    </div>
+  </section>
+  <main id="cinema" inert aria-label="The Long Shore, Earth in ten minutes">
+    <canvas id="film" width="1200" height="675" role="img" aria-label="Earth through time"></canvas>
+    <div id="curtain" aria-hidden="true"></div>
+    <div id="hud">
+    <header id="caption">
+      <div class="era" id="currentEra"><span id="currentEon"></span><span id="currentPeriod"></span></div>
+      <h1 id="currentAge"><span id="ageNumber"></span> <em id="ageUnit"></em></h1>
+      <p id="currentTitle"></p>
+    </header>
+    <button id="planet" aria-label="Spin Earth or open the atlas">
+      <canvas width="232" height="232" id="smallGlobe" aria-hidden="true"></canvas>
+    </button>
+    </div>
+    <div id="edge">
+      <button id="play" class="icon" aria-label="Play"><svg><use href="#i-play"/></svg></button>
+      <div id="timing">
+        <div id="track"><div id="spent"></div><div id="cuts"></div><div id="position"><i id="needle"></i></div></div>
+        <input id="scrub" aria-label="Travel through time" type="range" value="0" min="0" max="600" step="0.001">
+        <output id="peek" hidden><span id="peekDate"></span><span id="peekEra"></span></output>
+      </div>
+      <button id="settings" class="icon" aria-label="Film options" aria-expanded="false" aria-controls="options">
+        <svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="20" cy="12" r="1.6"/></g></svg>
+      </button>
+    </div>
+    <section hidden id="options" aria-label="Film options">
+      <div id="menuTitle">The Long Shore <button id="closeMenu" aria-label="Close options"><svg><use href="#i-close"/></svg></button></div>
+      <div id="jumpRow">
+        <button id="previous" aria-label="Previous chapter"><svg><use href="#i-prev"/></svg></button>
+        <button id="boards">Chapters</button>
+        <button id="next" aria-label="Next chapter"><svg><use href="#i-next"/></svg></button>
+      </div>
+      <div id="speed" role="group" aria-label="Playback speed">
+        <button value="0.5" aria-pressed="false">½×</button>
+        <button value="1" aria-pressed="true">1×</button>
+        <button value="2" aria-pressed="false">2×</button>
+        <button value="4" aria-pressed="false">4×</button>
+        <button value="8" aria-pressed="false">8×</button>
+      </div>
+      <div id="filmTools">
+        <button id="audio" hidden aria-pressed="false" aria-label="Enable sound" title="Enable sound"><svg><use href="#i-mute"/></svg></button>
+        <button id="fit" aria-label="Fit full scene" title="Fit full scene"><svg><use href="#i-fit"/></svg></button>
+        <button id="focus" aria-label="Full screen" title="Full screen"><svg><use href="#i-zoom"/></svg></button>
+        <button id="notes" aria-label="About the film" title="About the film"><svg><use href="#i-info"/></svg></button>
+      </div>
+    </section>
+    <section id="today" hidden aria-labelledby="todayTitle">
+      <h2 id="todayTitle">The Long <em>Shore</em></h2>
+      <div>
+        <button id="again"><svg aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
+        <button id="browse"><svg aria-hidden="true"><use href="#i-grid"/></svg>Chapters</button>
+      </div>
+    </section>
+    <button id="end" hidden>Watch again</button>
+  </main>
+  <dialog id="sequence" aria-labelledby="indexTitle">
+    <div class="sectionHeading">
+      <h2 tabindex="-1" id="indexTitle" autofocus>Chapters</h2>
+      <button class="icon close" aria-label="Close chapters"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <div id="grid"></div>
+  </dialog>
+  <dialog id="detail" aria-labelledby="detailTitle" aria-describedby="earthNote">
+    <button class="icon close" aria-label="Close globe"><svg><use href="#i-close"/></svg></button>
+    <button id="backToGlobe" class="icon" aria-label="Back to globe" title="Back to globe"><svg><use href="#i-caret"/></svg></button>
+    <canvas id="atlasGlass" aria-hidden="true" width="4" height="4"></canvas>
+    <div id="readerPages">
+    <div id="atlasPage">
+    <div class="modalBody">
+      <canvas id="bigGlobe" width="520" height="520" role="slider" aria-label="Rotate Earth" aria-description="Drag or use the arrow keys to turn. Home resets the view." tabindex="0" aria-valuemin="0" aria-valuemax="359" aria-valuenow="0"></canvas>
+      <div id="details">
+        <div class="era" id="detailEra"></div>
+        <h2 id="detailTitle" tabindex="-1" autofocus><span id="detailDate"></span> <em id="detailUnit"></em></h2>
+        <p id="earthNote"></p>
+        <nav aria-label="Explore the timeline">
+          <button id="lastPlanet" class="icon" title="Earlier" aria-label="Earlier"><svg><use href="#i-back"/></svg></button>
+          <button id="jump" class="icon" title="Play from here" aria-label="Play from here"><svg><use href="#i-play"/></svg></button>
+          <button id="nextPlanet" class="icon" title="Later" aria-label="Later"><svg><use href="#i-ahead"/></svg></button>
+        </nav>
+      </div>
+    </div>
+      <button id="readStory" aria-controls="story">Read on <svg><use href="#i-caret"/></svg></button>
+    </div>
+    <article id="story" aria-labelledby="storyTitle">
+      <div id="storyBody">
+        <header>
+          <div id="storyTime" class="era"></div>
+          <h2 id="storyTitle" tabindex="-1"></h2>
+        </header>
+        <figure>
+          <div class="illustration">
+            <canvas id="studyArt" width="1274" height="1040" role="img" aria-labelledby="studyLabel"></canvas>
+          </div>
+          <figcaption id="studyLabel"></figcaption>
+        </figure>
+        <div id="storyCopy"></div>
+        <footer id="storySources"></footer>
+      </div>
+      <nav id="storyNav" aria-label="More stories">
+        <button id="previousStory" aria-label="Earlier story"><svg><use href="#i-back"/></svg><span></span></button>
+        <button id="nextStory" aria-label="Later story"><span></span><svg><use href="#i-ahead"/></svg></button>
+      </nav>
+    </article>
+    </div>
+  </dialog>
+  <dialog id="about" aria-label="About the film">
+    <div class="modalHead">
+      <span class="eyebrow mono">The Long Shore &nbsp; / &nbsp; Earth in ten minutes</span>
+      <button class="icon close" aria-label="Close about"><svg><use href="#i-close"/></svg></button>
+    </div>
+    <h2 tabindex="-1" autofocus>One shore, <em>4.5 billion years.</em></h2>
+    <p>Start with a ridge of hot rock. Follow the water downhill, a shoal of fish back to land, and a bird out to sea. The journey ends on the East River, looking toward Lower Manhattan.</p>
+    <button id="preview" class="textButton" aria-pressed="false"><svg><use href="#i-play"/></svg><span>One-minute preview</span></button>
+    <p>This is an imagined landscape. It brings distant habitats and eras together before the last stretch settles in New York. The globes show broad changes in land, ice and oceans. Early coastlines are especially uncertain.</p>
+    <h3 class="mono">The ten-minute journey</h3>
+    <p>Time slows as the present approaches. The clock interpolates between approximate dates, with the present set to 2026. Choose a starting point below.</p>
+    <div id="beats"></div>
+    <p class="fine">Tap the landscape to pause or play. Drag along the bottom to travel in time. Spin the globe with your finger or mouse, or open it and scroll down for an illustrated story. The one-minute preview follows a bird from a recovering forest to a feeding pod.</p>
+    <p class="fine">The storm and the asteroid impact include brief flashes of light.</p>
+    <p class="fine">Inspired by the <a href="https://vishy.lol/" target="_blank" rel="noreferrer">puffins on vishy.lol</a>. Dates follow the <a href="https://stratigraphy.org/chart" target="_blank" rel="noreferrer">international geologic time scale</a> and the readings below.</p>
+    <p class="fine">The globe uses simplified plate rotations and outlines from <a href="https://doi.org/10.5281/zenodo.13635864" target="_blank" rel="noreferrer">Merdith and colleagues (2021)</a>, adapted under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>, and modern coastlines from <a href="https://www.naturalearthdata.com/" target="_blank" rel="noreferrer">Natural Earth</a>. The first 3.5 billion years are an artist’s interpretation.</p>
+    <details id="references"><summary>Further reading</summary></details>
+    <p class="fine mono muted shortcuts">Space · Pause &nbsp; ← → · Chapters &nbsp; C · Chapters list &nbsp; F · Full screen &nbsp; M · Sound &nbsp; G · Globe &nbsp; Home · Reset globe &nbsp; , . · Step frames &nbsp; Esc · Return</p>
+  </dialog>
+  <!--code-->
+</body>
+</html>

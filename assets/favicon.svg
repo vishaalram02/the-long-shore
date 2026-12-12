@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <title>The Long Shore</title>
+  <defs>
+    <clipPath id="mask"><rect width="64" height="64" rx="16"/></clipPath>
+    <radialGradient id="sky" cx=".41" cy=".65" r=".69">
+      <stop stop-color="#ffb34f"/><stop offset=".37" stop-color="#cc795e"/>
+      <stop offset=".7" stop-color="#30466d"/><stop offset="1" stop-color="#101b36"/>
+    </radialGradient>
+    <linearGradient id="earth" x2=".92" y2=".54">
+      <stop stop-color="#fb5620"/><stop offset=".25" stop-color="#ae412a"/>
+      <stop offset=".52" stop-color="#374361"/><stop offset=".8" stop-color="#165173"/>
+      <stop offset="1" stop-color="#102142"/>
+    </linearGradient>
+    <linearGradient id="rim">
+      <stop stop-color="#ff8333"/><stop offset=".32" stop-color="#fff2b7"/>
+      <stop offset=".55" stop-color="#fff7d9"/><stop offset="1" stop-color="#6cfaff"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#mask)">
+    <path fill="url(#sky)" d="M0 0H64V64H0Z"/>
+    <path fill="#fff5d8" d="m48 7 1.5 5.5L55 14l-5.5 1.5L48 21l-1.5-5.5L41 14l5.5-1.5Z"/>
+    <circle fill="#fff1ba" cx="25" cy="35" r="13"/>
+    <path fill="url(#earth)" d="M-2 51Q31 22 66 43V66H-2Z"/>
+    <path fill="#ff9a42" d="m-1 54 17-8 5 1 13-7-12 9-6-1-8 6Z"/>
+    <path fill="#7ecad2" opacity=".8" d="m34 43 10-6 19 7-8 1-6-3-6 3-2-2Z"/>
+    <path fill="none" stroke="url(#rim)" stroke-width="4" d="M-2 51Q31 22 66 43"/>
+  </g>
+</svg>

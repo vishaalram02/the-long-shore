@@ -1,0 +1,135 @@
+/* Read at the scale of the individual plants, animals and objects. */
+#story {
+  --measure:min(1188px,83vw);
+  color:#192739;
+  background:#f6f1e6;
+  isolation:isolate;
+  min-height:100dvh;
+  display:flex;flex-direction:column;
+  justify-content:center;align-items:center;
+  padding-block:clamp(72px,11dvh,145px) max(23px,calc(env(safe-area-inset-bottom) + 13px));
+}
+#story :focus-visible {outline-color:var(--ink)}
+#storyTitle{font:430 clamp(42px,4.36vw,68px)/1.04 News,serif;letter-spacing:-.039em;
+  margin-top:.34em;text-wrap:balance;outline:none!important;padding:0}
+#storyTime.era {
+  color:#8d4a2e;
+  font-size:clamp(10.5px,.88vw,13px);
+  letter-spacing:.14em;
+}
+#storyBody {
+  width:var(--measure);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-rows:auto auto auto;
+  grid-template-areas:'heading figure' 'copy figure' 'refs figure';
+  align-items:start;
+  column-gap:clamp(35px,5.1vw,99px);
+  margin:auto;
+}
+#storyBody header {grid-area:heading}
+#storyBody figure {grid-area:figure;align-self:center;margin:0;text-align:center;}
+.illustration {contain:paint;background:#f6f1e6}
+#studyArt {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:637 / 520;
+  backface-visibility:hidden;
+}
+/* Leave space for a fluke at the top of its stroke and for a paddle
+   at full reach. Bring the caption in under the actual silhouette. */
+#story:is([data-subject=fish],[data-subject=whales],[data-subject=rift],
+          [data-subject=lenape],[data-subject=extinction]) #studyArt {
+  margin-block:-18% -12%;
+}
+#story:is([data-subject=lights],[data-subject=impact],[data-subject=cambrian]) #studyArt {
+  margin-block:-10% -7%;
+}
+#story:is([data-subject=flowers],[data-subject=insects],[data-subject=steppe]) #studyArt {
+  margin-bottom:-6%;
+}
+#studyLabel {
+  font:400 italic clamp(16.5px,1.31vw,21px)/1.36 News,serif;
+  letter-spacing:-.007em;
+  text-wrap:balance;
+  max-width:39ch;
+  margin:10px auto 0;
+  color:#526064;
+}
+#storyCopy{
+  grid-area:copy;
+  font:400 clamp(18.5px,1.56vw,23px)/1.47 News,Georgia,serif;
+  margin-block:1em 1.14em;
+  letter-spacing:-.005em;
+}
+#storyCopy p{text-wrap:pretty}
+#storyCopy p+p{margin-top:.78em}
+#storySources {display:flex;flex-wrap:wrap;gap:8px 18px;grid-area:refs}
+#storySources a {
+  display:inline-flex;gap:4px;align-items:center;
+  font:445 clamp(12.5px,.95vw,14.5px)/1.5 var(--sans);
+  text-decoration:none;
+  color:var(--muted)
+}
+#storySources svg {width:.95em;height:.95em;fill:none;stroke:currentColor;stroke-width:1.6}
+#storySources a:hover {text-decoration:underline;color:var(--ink)}
+#storyNav {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+  align-items:center;
+  border-top:1px solid #13245924;
+  width:var(--measure);
+  margin-top:clamp(34px,5.4vh,82px);
+  padding-top:11px;
+}
+#storyNav button {
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  text-align:left;
+  gap:10px;
+  font:430 clamp(17px,1.38vw,22px)/1.2 News,serif;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+  opacity:.85;
+  transition:opacity .23s;
+}
+#storyNav button:hover{opacity:1}
+#storyNav svg {width:17px;height:17px;flex:none;transition:transform .25s}
+#storyNav span {padding-top:.14em}
+#storyNav #previousStory{justify-self:start}
+@media (hover:hover) {
+  #previousStory:hover svg {transform:translateX(-3px)}
+  #nextStory:hover svg {transform:translateX(3px)}
+}
+#storyNav #nextStory {justify-self:end;text-align:right}
+#storyNav button:disabled {visibility:hidden}
+@media (max-width:900px){
+  #story{--measure:min(84vw,680px)}
+  #storyBody {
+    grid-template-columns:1fr;
+    grid-template-rows:auto;
+    grid-template-areas:'heading' 'figure' 'copy' 'refs';
+    max-width:57ch;
+  }
+  #storyTitle {font-size:clamp(37px,6.65vw,57px)}
+  #storyTime{font-size:10px}
+  #storyCopy {font-size:clamp(19px,3vw,22px);line-height:1.46;margin-top:1.37em}
+  #storyBody figure{justify-self:center;width:min(100%,55dvh,430px);margin-top:14px}
+  #studyLabel {margin-top:5px;font-size:16.5px;max-width:36ch}
+  #storyNav {gap:20px;max-width:57ch}
+  #storyNav button {min-width:44px;gap:7px;font-size:clamp(15.5px,4.15vw,18px)}
+  #storyNav svg {width:15px;height:15px}
+  #detail.reading .icon:is(#backToGlobe,.close) {
+    background:#f6f1e6f3;
+    border-radius:50%;
+    top:max(8px,env(safe-area-inset-top));
+  }
+}
+@media (max-height:540px) and (orientation:landscape) {
+  #atlasPage {padding:24px 0 50px}
+  #readStory {padding:5px 24px;bottom:6px;gap:3px;font-size:12px}
+  #detail .modalBody{padding-block:0}
+}

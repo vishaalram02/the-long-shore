@@ -1,0 +1,13 @@
+# Local previews and generated files
+/index.html
+/dist/
+/studies/
+/Storyboard.jpg
+/*.mp4
+/.vercel/
+node_modules/
+.DS_Store
+.env*
+__pycache__/
+# The original full bird drawing isn't used in this film.
+/storyboard/puffin/puffin.js
