@@ -14,7 +14,7 @@ Import this repository into Vercel at its root. [vercel.json](vercel.json) runs 
 
 ## Explore
 
-Select **Begin** to start. The film opens muted. Select the globe to explore the current era. Drag to turn it, or open the illustrated article below. Close the globe to return or select Play to continue from the displayed moment.
+Select **Begin** to start with sound. Press **M** or use the speaker in Film options to mute or unmute. Select the globe to explore the current era. Drag to turn it, or open the illustrated article below. Close the globe to return or select Play to continue from the displayed moment.
 
 During the film, select a chapter image to play it or its globe to read. At the end, the whole chapter card opens the globe. Close it to return to the list.
 
@@ -27,7 +27,7 @@ During the film, select a chapter image to play it or its globe to read. At the 
 | Comma and period | Step one frame backward or forward |
 | Escape | Close a panel |
 
-Use a time in seconds in the URL fragment to open a particular moment, for example `#t=480`. With reduced motion enabled, direct links open paused and the article illustrations stay still.
+Use a time in seconds in the URL fragment to open a particular moment, for example `#t=480`. If the browser blocks sound on a direct link, press **M** or tap the speaker to enable it. With reduced motion enabled, direct links open paused and the article illustrations stay still.
 
 ## About the film
 

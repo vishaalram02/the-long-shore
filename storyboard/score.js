@@ -217,17 +217,40 @@ function makeTrack(ctx, rate, offset = 0) {
   }
   return { schedule, endTrack, time: () => offset + (ctx.currentTime - start) * rate }
 }
-function soundControl() {
+function soundControl(showSound) {
   let ctx,
     track,
-    on = false,
+    enabled = true,
     speed = 0
+  const ready = () => enabled && ctx?.state === 'running'
   function hush() {
     track?.endTrack()
     track = null
   }
+  function sync() {
+    const audible = ready()
+    if (!audible) hush()
+    showSound(audible)
+  }
+  // Start within the play gesture. A direct timestamp can open before
+  // sound is permitted, so retry on Play without overriding a mute.
+  function start() {
+    if (!enabled) return
+    try {
+      if (!ctx || ctx.state === 'closed') {
+        ctx = new AudioContext()
+        ctx.onstatechange = sync
+      }
+      if (ctx.state !== 'running' && navigator.userActivation?.hasBeenActive !== false) {
+        ctx.resume().catch(sync)
+      }
+    } catch {
+      // The animation still works when audio is unavailable.
+    }
+    sync()
+  }
   function step(seconds, rate, playing) {
-    if (!on || !playing || seconds > 599.95) return
+    if (!playing || !ready() || seconds > 599.95) return
     if (!track || speed !== rate || Math.abs(track.time() - seconds) > 0.18 * rate) {
       hush()
       track = makeTrack(ctx, rate, seconds)
@@ -236,11 +259,10 @@ function soundControl() {
     track.schedule(0.45)
   }
   function toggle() {
-    if (!ctx) ctx = new AudioContext()
-    ctx.resume()
-    on = !on
-    if (!on) hush()
-    return on
+    enabled = !ready()
+    if (enabled) start()
+    else sync()
+    return enabled
   }
-  return { toggle, hush, step, seek: hush }
+  return { start, toggle, hush, step, seek: hush }
 }

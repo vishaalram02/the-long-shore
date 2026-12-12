@@ -498,7 +498,8 @@ function setPlaying(on){
   $('play').innerHTML=svg(on?'pause':'play')
   $('play').ariaLabel=on?'Pause':'Play'
   updateCaption(true)
-  if(!on&&score)score.hush()
+  if(on)score?.start()
+  else score?.hush()
   dirty=true
   prevTick=performance.now()
   queueFrame()
@@ -948,7 +949,7 @@ window.onkeydown=e=>{
     skipChapter(e.key==='ArrowRight'?1:-1)
     e.preventDefault()
   }else if(k==='f')focusMode()
-  else if(k==='m')$('audio').click()
+  else if(k==='m'&&!e.repeat)$('audio').click()
   else if(k==='c')$('boards').click()
   else if(k==='g')openAtlas(nowIndex)
 }
@@ -963,7 +964,10 @@ document.addEventListener('visibilitychange',()=>{
   // Browsers suspend animation frames in background tabs. Resume at
   // the exact frame without changing the viewer's play/pause choice.
   prevTick=performance.now()
-  if(!document.hidden)queueFrame()
+  if(!document.hidden){
+    if(playing)score?.start()
+    queueFrame()
+  }
 })
 reduced.addEventListener('change',()=>{
   if(reduced.matches)setPlaying(false)
@@ -983,13 +987,13 @@ window.addEventListener('hashchange',deepLink)
 if(window.AudioContext){
   const button=$('audio')
   button.hidden=false
-  button.onclick=()=>{
-    score??=soundControl()
-    const enabled=score.toggle()
+  score=soundControl(enabled=>{
     button.setAttribute('aria-pressed',String(enabled))
     button.innerHTML=svg(enabled?'sound':'mute')
     button.title=button.ariaLabel=enabled?'Mute sound':'Enable sound'
-    if(enabled&&!playing)toggle()
+  })
+  button.onclick=()=>{
+    if(score.toggle()&&!playing)toggle()
   }
 }
 readerControls()
